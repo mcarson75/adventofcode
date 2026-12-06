@@ -20,24 +20,22 @@ def do_op(num, button):
         return num * 10 + int(button)
 
 
-numbers = {0}
-for _ in range(3):
-    new_numbers = set(do_op(num, b) for b in buttons for num in numbers)
-    numbers |= new_numbers
+def press_buttons(length=False):
+    numbers = {0}
+    q = {0}
+    times = 0
+    while q and (not length or (times := times + 1) <= length):
+        q = (
+            new_numbers := set(
+                do_op(num, b)
+                for b in buttons
+                for num in numbers
+                if do_op(num, b) < 10000
+            )
+        ) - numbers
+        numbers |= new_numbers
+    return sum(numbers)
 
-part1 = sum(numbers)
 
-numbers = set()
-q = {0}
-
-while len(q) > 0:
-    new_numbers = set(
-        do_op(num, b) for b in buttons for num in q if do_op(num, b) < 10000
-    )
-    q = new_numbers - numbers
-    numbers |= new_numbers
-
-part2 = sum(numbers)
-
-print(f"Part 1: {part1}")
-print(f"Part 2: {part2}")
+print(f"Part 1: {press_buttons(3)}")
+print(f"Part 2: {press_buttons()}")
